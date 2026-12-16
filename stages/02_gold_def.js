@@ -38,13 +38,7 @@
   var WANT_BYTES = 324984, WANT_ENTRY = 0x16ab, CH = 0x10000;
   var WANT_SHA = "7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870";
 
-  function L(tag, d){
-    try {
-      window.__MARKLOG = window.__MARKLOG || [];
-      window.__MARKLOG.push("G4-" + tag + "  " + String(d == null ? "" : d));
-      console.log("[G4-" + tag + "] " + String(d == null ? "" : d));
-    } catch (e) { }
-  }
+  function L(tag, d){ }
   function hx2(v){ return (v < 16 ? "0" : "") + v.toString(16); }
   function E(){ var r = callAddr(libkernelBase.add32(off.k__error));
                 return p.read4(new int64(r.lo, r.hi)) | 0; }

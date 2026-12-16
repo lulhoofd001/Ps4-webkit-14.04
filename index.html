@@ -49,12 +49,15 @@
 /* ES5 only: runs before the module. Pushes the settings the bootstrap reads
    out of location.search, exactly like the 1404hen page does. */
 (function(){
-  var Q = "h1=1&repl=1&verbose=1&slots=5000000&primattempts=3";
+  var Q = "h1=1&repl=1&slots=5000000&primattempts=3";
   var BARE = location.pathname;
   function set(q){
     try{ history.replaceState(null, "", q ? (BARE + "?" + q) : BARE); }catch(e){}
   }
-  if(location.search.indexOf("slots=")<0) set(Q);
+  /* allow ?slots=N to override the carrier size (low-memory test) */
+  var sm = location.search.match(/[?&]slots=(\d+)/);
+  if(sm) Q = Q.replace("slots=5000000", "slots=" + sm[1]);
+  set(Q);
 })();
 </script>
 

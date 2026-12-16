@@ -333,9 +333,8 @@
     try {
       var s = "AA" + CKN + "-" + tag + "  " + String(detail == null ? "" : detail);
       window.__CKLOG = window.__CKLOG || [];
-      window.__CKLOG.push(s);
-      if (window.__CKLOG.length > 600) window.__CKLOG.splice(0, 200);
-      console.log("[CK] " + s.slice(0, 300));
+      window.__CKLOG.push(s.slice(0, 180));
+      if (window.__CKLOG.length > 80) window.__CKLOG.splice(0, 40);
     } catch (ignored) { }
   }
 

@@ -11,11 +11,7 @@ const stateEl = document.getElementById("state");
 const lines = [];
 
 function post(tag, detail) {
-    try {
-        window.__MARKLOG = window.__MARKLOG || [];
-        window.__MARKLOG.push(tag + "  " + String(detail == null ? "" : detail));
-        if (window.__MARKLOG.length > 4000) window.__MARKLOG.splice(0, 1000);
-    } catch (e) { }
+    /* static page: host transcript disabled, nothing retained */
 }
 
 const VERBOSE = new URLSearchParams(location.search).get("verbose") === "1";
