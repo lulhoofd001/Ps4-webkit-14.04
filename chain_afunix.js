@@ -1,7 +1,7 @@
 // Keep this specifier byte-for-byte identical to mem.js.  A distinct URL
 // creates a second ES-module instance and prevents promotion from releasing
 // the bootstrap carrier owned by establishPrimitive().
-import { establishPrimitive, fakeCellReleased } from "./core.js?v=10";
+import { establishPrimitive, fakeCellReleased } from "./core.js?v=11";
 import { installWindowP, pairStatus } from "./mem.js";
 import { int64 } from "./int64.js";
 import { offsetsFor } from "./ps4_offsets.js?v=fw1404_01";

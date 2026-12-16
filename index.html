@@ -66,6 +66,13 @@
   var b=document.getElementById("gobtn"),s=document.getElementById("gostat"),
       c=document.getElementById("ckstat"),
       f=document.getElementById("fill"),armed=false,pressed=false,waited=0;
+  window.addEventListener("error", function(ev){
+    try { s.className="bad"; s.textContent="ERR: " + (ev.message || "script error"); } catch(e){}
+  });
+  window.addEventListener("unhandledrejection", function(ev){
+    try { var r=ev.reason; s.className="bad";
+      s.textContent="ERR: " + ((r && r.message) ? r.message : String(r)); } catch(e){}
+  });
 
   function enable(){
     if(armed||pressed)return;
@@ -120,7 +127,7 @@
 <script>
 (function(){
   var m=document.createElement("script");m.type="module";
-  m.src="./chain_afunix.js?v=gold14-01";document.body.appendChild(m);
+  m.src="./chain_afunix.js?v=gold14-02";document.body.appendChild(m);
 })();
 </script>
 </body>
